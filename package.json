@@ -1,0 +1,33 @@
+{
+  "name": "khata-by-cotech",
+  "version": "1.0.0",
+  "description": "KHATA by CoTech Windows Desktop Application",
+  "main": "main.cjs",
+  "author": "CoTech",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.cotech.khata",
+    "productName": "KHATA by CoTech",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "package.json"],
+    "win": {
+      "target": [{"target":"nsis","arch":["x64"]}],
+      "artifactName": "KHATA-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KHATA by CoTech"
+    }
+  }
+}
